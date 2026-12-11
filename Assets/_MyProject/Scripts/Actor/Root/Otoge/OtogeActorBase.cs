@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using MyProject.Core;
 using R3;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace MyProject.Actor
 {
@@ -30,11 +32,18 @@ namespace MyProject.Actor
         protected virtual float ScrollSpeedMultiplier => 1f;
         protected ActionsObserverBase ActionsObserver { get; set; }
 
+        // フリックとみなす移動距離(画面の高さに対する割合)
+        const float FlickThresholdScreenRatio = 0.05f;
+
         readonly Subject<int> lanePressed = new();
         readonly Subject<int> laneReleased = new();
+        readonly Subject<Unit> airFlicked = new();
+        readonly Subject<Unit> airFlickEnded = new();
         readonly Dictionary<int, int> lanePressCounts = new();
         // 押下中のポインターと、そのポインターが今乗っているレーン(どのレーンにも乗っていなければnull)
         readonly Dictionary<int, int?> pointerIdToLane = new();
+        // 直前のフリック位置。まだフリックしていないポインターは押下位置を起点とする
+        readonly Dictionary<int, Vector2> pointerIdToFlickOrigin = new();
         bool acceptsInput;
         bool actionsEnabled;
 
@@ -128,6 +137,7 @@ namespace MyProject.Actor
                 }
             }
             pointerIdToLane.Clear();
+            pointerIdToFlickOrigin.Clear();
         }
 
         /// <summary>
@@ -177,12 +187,48 @@ namespace MyProject.Actor
         }
 
         /// <summary>
+        /// キーのAir入力とフリックを統合してAirPressed/AirReleasedを構築する。
+        /// フリックは方向を問わず、押下と同時に離上を発行する。InstallLaneInputで追跡中のポインターのみ対象。
+        /// </summary>
+        protected void InstallAirInput(Observable<Unit> keyPressed, Observable<Unit> keyReleased)
+        {
+            airFlicked.AddTo(this);
+            airFlickEnded.AddTo(this);
+
+            // Dragは指が移動していても押下を開始したエリアに届く
+            foreach (var area in laneTouchAreas.Append(outsideTouchArea))
+            {
+                area.Dragged
+                    .Where(e => pointerIdToLane.ContainsKey(e.pointerId))
+                    .Subscribe(DetectFlick)
+                    .AddTo(this);
+            }
+
+            AirPressed = Observable.Merge(keyPressed, airFlicked);
+            AirReleased = Observable.Merge(keyReleased, airFlickEnded);
+        }
+
+        void DetectFlick(PointerEventData eventData)
+        {
+            var origin = pointerIdToFlickOrigin.GetValueOrDefault(eventData.pointerId, eventData.pressPosition);
+            if (Vector2.Distance(origin, eventData.position) < Screen.height * FlickThresholdScreenRatio)
+            {
+                return;
+            }
+
+            pointerIdToFlickOrigin[eventData.pointerId] = eventData.position;
+            airFlicked.OnNext(Unit.Default);
+            airFlickEnded.OnNext(Unit.Default);
+        }
+
+        /// <summary>
         /// ポインターの追跡を終了する。PointerUpは指が移動していても押下を開始したエリアに届く。
         /// </summary>
         void ReleasePointer(int pointerId)
         {
             MovePointer(pointerId, null);
             pointerIdToLane.Remove(pointerId);
+            pointerIdToFlickOrigin.Remove(pointerId);
         }
 
         /// <summary>

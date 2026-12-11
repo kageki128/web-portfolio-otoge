@@ -24,16 +24,12 @@ namespace MyProject.Actor
         [SerializeField] LaneKeysActor laneKeysActor;
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
 
-        AirActionsObserver airActionsObserver;
-
         public override void InstallActions(OtogeActions otogeActions)
         {
-            airActionsObserver = new AirActionsObserver(otogeActions);
+            var airActionsObserver = new AirActionsObserver(otogeActions);
             ActionsObserver = airActionsObserver;
-            LanePressed = airActionsObserver.LanePressed;
-            LaneReleased = airActionsObserver.LaneReleased;
-            AirPressed = airActionsObserver.AirPressed;
-            AirReleased = airActionsObserver.AirReleased;
+            InstallLaneInput(airActionsObserver.LanePressed, airActionsObserver.LaneReleased);
+            InstallAirInput(airActionsObserver.AirPressed, airActionsObserver.AirReleased);
         }
 
         public override void Initialize()
@@ -43,12 +39,12 @@ namespace MyProject.Actor
             laneKeysActor.Initialize();
             judgeEffectFactory.Initialize();
 
-            airActionsObserver.LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
-            airActionsObserver.LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
-            airActionsObserver.LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
-            airActionsObserver.LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
-            airActionsObserver.AirPressed.Subscribe(_ => laneKeysActor.LightUpAir()).AddTo(this);
-            airActionsObserver.AirReleased.Subscribe(_ => laneKeysActor.LightDownAir()).AddTo(this);
+            LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+            AirPressed.Subscribe(_ => laneKeysActor.LightUpAir()).AddTo(this);
+            AirReleased.Subscribe(_ => laneKeysActor.LightDownAir()).AddTo(this);
 
             gameObject.SetActive(false);
             DisableActions();
