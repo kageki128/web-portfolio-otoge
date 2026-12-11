@@ -109,7 +109,10 @@ namespace MyProject.Director
             SubscribeDemoCoreForActor();
 
             playerSettingsCore.SelectedBeatmapType
-                .Subscribe(selectActorHub.SetDifficulty)
+                .Subscribe(beatmapType => selectActorHub.SetDifficulty(
+                    beatmapType,
+                    playerSettingsCore.CanChangeBeatmapType(-1),
+                    playerSettingsCore.CanChangeBeatmapType(1)))
                 .AddTo(disposables);
         }
 

@@ -1703,6 +1703,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &118698710
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000021}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &121944952
 GameObject:
   m_ObjectHideFlags: 0
@@ -2542,6 +2554,8 @@ GameObject:
   m_Component:
   - component: {fileID: 166358328}
   - component: {fileID: 166358329}
+  - component: {fileID: 1158433876}
+  - component: {fileID: 1158433877}
   m_Layer: 0
   m_Name: Space
   m_TagString: Untagged
@@ -4956,6 +4970,18 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &328888192
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &334943693
 GameObject:
   m_ObjectHideFlags: 0
@@ -6388,6 +6414,18 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &394467846
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000071}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &400131509
 GameObject:
   m_ObjectHideFlags: 0
@@ -7375,6 +7413,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 458357979}
   m_CullTransparentMesh: 1
+--- !u!114 &461322550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051676768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &464244749
 GameObject:
   m_ObjectHideFlags: 0
@@ -8562,6 +8612,18 @@ MonoBehaviour:
   judgeTextEffectActorPrefab: {fileID: 5123169781834985164, guid: 29378efb0e20f9846b79a2b088d6007d, type: 3}
   judgeTextEffectParent: {fileID: 172103308}
   defaultCapacity: 16
+--- !u!114 &507195890
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000051}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -12474,7 +12536,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &706006539
 Transform:
   m_ObjectHideFlags: 0
@@ -13515,6 +13577,8 @@ GameObject:
   m_Component:
   - component: {fileID: 750725157}
   - component: {fileID: 750725158}
+  - component: {fileID: 1229984380}
+  - component: {fileID: 1229984381}
   m_Layer: 0
   m_Name: LeftKey
   m_TagString: Untagged
@@ -15630,6 +15694,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 847854213}
   m_CullTransparentMesh: 1
+--- !u!114 &861123512
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &879855932
 GameObject:
   m_ObjectHideFlags: 0
@@ -19586,6 +19662,18 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1976873103}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1025623888
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000041}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &1029456984
 GameObject:
   m_ObjectHideFlags: 0
@@ -20228,6 +20316,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1051676769}
   - component: {fileID: 1051676770}
+  - component: {fileID: 461322550}
+  - component: {fileID: 1051676771}
   m_Layer: 0
   m_Name: RightKey
   m_TagString: Untagged
@@ -20277,6 +20367,18 @@ MonoBehaviour:
   textLightUpColor: {r: 0.07450981, g: 0.07450981, b: 0.07450981, a: 1}
   lightUpSeClip: {fileID: 8300000, guid: eb5e7766d2e601e4f94c4df45b5495e9, type: 3}
   breathingEnabled: 0
+--- !u!225 &1051676771
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051676768}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1053406342
 GameObject:
   m_ObjectHideFlags: 0
@@ -21937,6 +22039,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1157440005}
   - component: {fileID: 1157440006}
+  - component: {fileID: 1437755638}
+  - component: {fileID: 1437755639}
   m_Layer: 0
   m_Name: ESC
   m_TagString: Untagged
@@ -21986,6 +22090,42 @@ MonoBehaviour:
   textLightUpColor: {r: 0.07450981, g: 0.07450981, b: 0.07450981, a: 1}
   lightUpSeClip: {fileID: 8300000, guid: cf4dcf456d3216b4b87fa1434e7d6b81, type: 3}
   breathingEnabled: 0
+--- !u!114 &1158433876
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166358327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
+--- !u!225 &1158433877
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 166358327}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1162027792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000061}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &1172981721
 GameObject:
   m_ObjectHideFlags: 0
@@ -22700,6 +22840,30 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &1229984380
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750725156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
+--- !u!225 &1229984381
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 750725156}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1233446956
 GameObject:
   m_ObjectHideFlags: 0
@@ -23444,6 +23608,18 @@ MonoBehaviour:
     localEulerAngles: {x: 0, y: 0, z: 0}
     lineLength: 80
     lineWidth: 0.02
+--- !u!114 &1250576789
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &1257620937
 GameObject:
   m_ObjectHideFlags: 0
@@ -24939,6 +25115,18 @@ MonoBehaviour:
   - {fileID: 1729016514}
   - {fileID: 801083281}
   - {fileID: 742159600}
+--- !u!114 &1314948546
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1 &1316251885
 GameObject:
   m_ObjectHideFlags: 0
@@ -26559,6 +26747,30 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &1437755638
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157440004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
+--- !u!225 &1437755639
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1157440004}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1443337123
 GameObject:
   m_ObjectHideFlags: 0
@@ -33237,6 +33449,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1920784807}
   m_CullTransparentMesh: 1
+--- !u!114 &1924153087
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993381765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4c53d37de8218a4bab8c84f5790db77, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MyProject.Actor::MyProject.Actor.PointerEventObserver
 --- !u!1001 &1925221894
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -34061,6 +34285,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1993381766}
   - component: {fileID: 1993381767}
+  - component: {fileID: 1924153087}
+  - component: {fileID: 1993381768}
   m_Layer: 0
   m_Name: ESC
   m_TagString: Untagged
@@ -34110,6 +34336,18 @@ MonoBehaviour:
   textLightUpColor: {r: 0.07450981, g: 0.07450981, b: 0.07450981, a: 1}
   lightUpSeClip: {fileID: 8300000, guid: cf4dcf456d3216b4b87fa1434e7d6b81, type: 3}
   breathingEnabled: 0
+--- !u!225 &1993381768
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1993381765}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000001
 GameObject:
   m_ObjectHideFlags: 0
@@ -34120,6 +34358,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000002}
   - component: {fileID: 2000000003}
+  - component: {fileID: 861123512}
+  - component: {fileID: 2000000008}
   m_Layer: 0
   m_Name: S
   m_TagString: Untagged
@@ -34244,6 +34484,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000008
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000001}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000011
 GameObject:
   m_ObjectHideFlags: 0
@@ -34254,6 +34506,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000012}
   - component: {fileID: 2000000013}
+  - component: {fileID: 1250576789}
+  - component: {fileID: 2000000018}
   m_Layer: 0
   m_Name: D
   m_TagString: Untagged
@@ -34378,6 +34632,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000018
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000011}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000021
 GameObject:
   m_ObjectHideFlags: 0
@@ -34388,6 +34654,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000022}
   - component: {fileID: 2000000023}
+  - component: {fileID: 118698710}
+  - component: {fileID: 2000000028}
   m_Layer: 0
   m_Name: F
   m_TagString: Untagged
@@ -34512,6 +34780,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000028
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000021}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000031
 GameObject:
   m_ObjectHideFlags: 0
@@ -34522,6 +34802,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000032}
   - component: {fileID: 2000000033}
+  - component: {fileID: 1314948546}
+  - component: {fileID: 2000000038}
   m_Layer: 0
   m_Name: G
   m_TagString: Untagged
@@ -34646,6 +34928,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000038
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000031}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000041
 GameObject:
   m_ObjectHideFlags: 0
@@ -34656,6 +34950,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000042}
   - component: {fileID: 2000000043}
+  - component: {fileID: 1025623888}
+  - component: {fileID: 2000000048}
   m_Layer: 0
   m_Name: H
   m_TagString: Untagged
@@ -34780,6 +35076,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000048
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000041}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000051
 GameObject:
   m_ObjectHideFlags: 0
@@ -34790,6 +35098,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000052}
   - component: {fileID: 2000000053}
+  - component: {fileID: 507195890}
+  - component: {fileID: 2000000058}
   m_Layer: 0
   m_Name: J
   m_TagString: Untagged
@@ -34914,6 +35224,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000058
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000051}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000061
 GameObject:
   m_ObjectHideFlags: 0
@@ -34924,6 +35246,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000062}
   - component: {fileID: 2000000063}
+  - component: {fileID: 1162027792}
+  - component: {fileID: 2000000068}
   m_Layer: 0
   m_Name: K
   m_TagString: Untagged
@@ -35048,6 +35372,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000068
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000061}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000071
 GameObject:
   m_ObjectHideFlags: 0
@@ -35058,6 +35394,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000072}
   - component: {fileID: 2000000073}
+  - component: {fileID: 394467846}
+  - component: {fileID: 2000000078}
   m_Layer: 0
   m_Name: L
   m_TagString: Untagged
@@ -35182,6 +35520,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000078
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000071}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2000000081
 GameObject:
   m_ObjectHideFlags: 0
@@ -35192,6 +35542,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2000000082}
   - component: {fileID: 2000000083}
+  - component: {fileID: 328888192}
+  - component: {fileID: 2000000088}
   m_Layer: 0
   m_Name: Space
   m_TagString: Untagged
@@ -35316,6 +35668,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &2000000088
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2000000081}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &2007420382
 GameObject:
   m_ObjectHideFlags: 0
@@ -36084,7 +36448,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2142052734
 Transform:
   m_ObjectHideFlags: 0

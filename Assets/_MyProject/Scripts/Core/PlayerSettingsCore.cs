@@ -80,15 +80,21 @@ namespace MyProject.Core
 
         public void ChangeBeatmapType(int direction)
         {
-            var step = Math.Sign(direction);
-            if (step == 0)
+            if (CanChangeBeatmapType(direction))
             {
-                return;
+                SetBeatmapType(selectableBeatmapTypes[GetNextBeatmapTypeIndex(direction)]);
             }
+        }
 
-            var currentIndex = Array.IndexOf(selectableBeatmapTypes, selectedBeatmapType.Value);
-            var nextIndex = Mathf.Clamp(currentIndex + step, 0, selectableBeatmapTypes.Length - 1);
-            SetBeatmapType(selectableBeatmapTypes[nextIndex]);
+        public bool CanChangeBeatmapType(int direction)
+        {
+            var nextIndex = GetNextBeatmapTypeIndex(direction);
+            return direction != 0 && nextIndex >= 0 && nextIndex < selectableBeatmapTypes.Length;
+        }
+
+        int GetNextBeatmapTypeIndex(int direction)
+        {
+            return Array.IndexOf(selectableBeatmapTypes, selectedBeatmapType.Value) + Math.Sign(direction);
         }
 
         public void ChangeAutoPlay()

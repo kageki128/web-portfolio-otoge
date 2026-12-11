@@ -1,12 +1,18 @@
 using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using R3;
 using UnityEngine;
 
 namespace MyProject.Actor
 {
     public class SelectInputKeysActor : ActorBase
     {
+        /// <summary>
+        /// スタートを兼ねるSpaceキーのアイコンがタッチされたときに発行されます。
+        /// </summary>
+        public Observable<Unit> StartKeyPressed => keyIcon8.Pressed;
+
         [SerializeField] KeyIconActor keyIcon0;
         [SerializeField] KeyIconActor keyIcon1;
         [SerializeField] KeyIconActor keyIcon2;

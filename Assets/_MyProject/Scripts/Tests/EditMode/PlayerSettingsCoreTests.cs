@@ -62,6 +62,19 @@ namespace MyProject.Tests.EditMode
         }
 
         [Test]
+        public void CanChangeBeatmapType_端の方向へは変更できない()
+        {
+            var playerSettingsCore = CreatePlayerSettingsCore();
+
+            Assert.That(playerSettingsCore.CanChangeBeatmapType(-1), Is.False);
+            Assert.That(playerSettingsCore.CanChangeBeatmapType(1), Is.True);
+
+            playerSettingsCore.ChangeBeatmapType(1);
+            Assert.That(playerSettingsCore.CanChangeBeatmapType(-1), Is.True);
+            Assert.That(playerSettingsCore.CanChangeBeatmapType(1), Is.False);
+        }
+
+        [Test]
         public void SetBeatmapType_Demoは選べない()
         {
             var playerSettingsCore = CreatePlayerSettingsCore();

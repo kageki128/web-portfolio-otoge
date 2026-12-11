@@ -2,6 +2,7 @@ using System.Threading;
 using Cysharp.Threading.Tasks;
 using LitMotion;
 using MyProject.Core;
+using R3;
 using TMPro;
 using UnityEngine;
 
@@ -9,6 +10,11 @@ namespace MyProject.Actor
 {
     public class DifficultySelectActor : ActorBase
     {
+        public Observable<int> ScrollRequested => Observable.Merge(
+            downKey.Pressed.Select(_ => -1),
+            upKey.Pressed.Select(_ => 1)
+        );
+
         const float ValueAnimationDuration = 0.1f;
         const float ValueSlideDistance = 50f;
 
@@ -71,6 +77,12 @@ namespace MyProject.Actor
             valueAnimationVersion++;
             CancelValueAnimation();
             PlayValueAnimationAsync(beatmapType, changeDirection, valueAnimationVersion, this.GetCancellationTokenOnDestroy()).Forget();
+        }
+
+        public void SetScrollable(bool canScrollDown, bool canScrollUp)
+        {
+            downKey.SetDimmed(!canScrollDown);
+            upKey.SetDimmed(!canScrollUp);
         }
 
         public void LightUpUpKey()

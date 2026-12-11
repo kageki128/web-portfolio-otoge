@@ -5,9 +5,9 @@ using UnityEngine.EventSystems;
 namespace MyProject.Actor
 {
     /// <summary>
-    /// マウスポインターのイベントを観測し、各種イベントを発行するクラス。
+    /// ポインター(マウス・タッチ)のイベントを観測し、各種イベントを発行するクラス。
+    /// スプライトにはCollider2D、UIにはraycastTargetが有効なGraphicが必要。
     /// </summary>
-    [RequireComponent(typeof(Collider2D))]
     [DisallowMultipleComponent]
     public class PointerEventObserver : MonoBehaviour,
         IPointerClickHandler,

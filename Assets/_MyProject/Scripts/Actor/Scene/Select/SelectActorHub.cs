@@ -10,8 +10,14 @@ namespace MyProject.Actor
     [RequireComponent(typeof(ActorAnimationTimeline))]
     public class SelectActorHub : SceneActorHubBase
     {
-        public Observable<Unit> StartGame => selectActionsObserver.StartGame;
-        public Observable<int> DifficultyScrolled => selectActionsObserver.DifficultyScrolled;
+        public Observable<Unit> StartGame => Observable.Merge(
+            selectActionsObserver.StartGame,
+            inputKeysActor.StartKeyPressed
+        );
+        public Observable<int> DifficultyScrolled => Observable.Merge(
+            selectActionsObserver.DifficultyScrolled,
+            difficultySelectActor.ScrollRequested
+        );
 
         [SerializeField] DifficultySelectActor difficultySelectActor;
         [SerializeField] SelectInputKeysActor inputKeysActor;
@@ -64,9 +70,10 @@ namespace MyProject.Actor
             gameObject.SetActive(false);
         }
 
-        public void SetDifficulty(BeatmapType beatmapType)
+        public void SetDifficulty(BeatmapType beatmapType, bool canScrollDown, bool canScrollUp)
         {
             difficultySelectActor.SetBeatmapType(beatmapType);
+            difficultySelectActor.SetScrollable(canScrollDown, canScrollUp);
         }
 
         void LightUpDifficultyKey(int direction)

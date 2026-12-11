@@ -1,11 +1,15 @@
 using System.Threading;
 using Cysharp.Threading.Tasks;
+using R3;
 using UnityEngine;
 
 namespace MyProject.Actor
 {
     public class ResultInputKeysActor : ActorBase
     {
+        public Observable<Unit> QuitKeyPressed => quitKey.Pressed;
+        public Observable<Unit> RetryKeyPressed => retryKey.Pressed;
+
         [SerializeField] KeyIconActor quitKey;
         [SerializeField] KeyIconActor retryKey;
 

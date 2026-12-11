@@ -2,14 +2,22 @@ using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using LitMotion;
+using R3;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace MyProject.Actor
 {
+    [RequireComponent(typeof(PointerEventObserver))]
+    [RequireComponent(typeof(CanvasGroup))]
     public class KeyIconActor : ActorBase
     {
+        /// <summary>
+        /// アイコンがタッチ(クリック)されたときに発行されます。
+        /// </summary>
+        public Observable<Unit> Pressed => pointerEventObserver.PointerDown.Where(_ => isShown).AsUnitObservable();
+
         [SerializeField] Image background;
         [SerializeField] TMP_Text text;
         [SerializeField] Color backgroundNormalColor = Color.white;
@@ -24,6 +32,7 @@ namespace MyProject.Actor
         const float ScaleDuration = 0.033f;
         const float BreathingCycleDuration = 1.5f;
         const float BreathingScaleMultiplier = 1.06f;
+        const float DimmedAlpha = 0.25f;
 
         MotionHandle backgroundHandle;
         MotionHandle textHandle;
@@ -31,9 +40,18 @@ namespace MyProject.Actor
         Vector3 baseScale;
         bool isPressed;
         bool isShown;
+        PointerEventObserver pointerEventObserver;
+        CanvasGroup canvasGroup;
+        readonly CompositeDisposable disposables = new();
 
         public override void Initialize()
         {
+            pointerEventObserver = GetComponent<PointerEventObserver>();
+            canvasGroup = GetComponent<CanvasGroup>();
+            disposables.Clear();
+            Pressed.Subscribe(_ => LightUp()).AddTo(disposables);
+            pointerEventObserver.PointerUp.Where(_ => isPressed).Subscribe(_ => LightDown()).AddTo(disposables);
+
             baseScale = transform.localScale;
             SetNormalState();
             gameObject.SetActive(false);
@@ -56,6 +74,11 @@ namespace MyProject.Actor
             return UniTask.CompletedTask;
         }
 
+        public void SetDimmed(bool dimmed)
+        {
+            canvasGroup.alpha = dimmed ? DimmedAlpha : 1f;
+        }
+
         public void LightUp()
         {
             Cancel();
@@ -73,6 +96,11 @@ namespace MyProject.Actor
             backgroundHandle = Fade(background, backgroundNormalColor);
             textHandle = Fade(text, textNormalColor);
             scaleHandle = Scale(baseScale, TryPlayBreathing);
+        }
+
+        void OnDestroy()
+        {
+            disposables.Dispose();
         }
 
         void SetNormalState()

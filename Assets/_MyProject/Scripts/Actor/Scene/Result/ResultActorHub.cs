@@ -11,8 +11,14 @@ namespace MyProject.Actor
     [RequireComponent(typeof(ActorAnimationTimeline))]
     public class ResultActorHub : SceneActorHubBase
     {
-        public Observable<Unit> Quit => resultActionsObserver.Quit;
-        public Observable<Unit> Retry => resultActionsObserver.Retry;
+        public Observable<Unit> Quit => Observable.Merge(
+            resultActionsObserver.Quit,
+            inputKeysActor.QuitKeyPressed
+        );
+        public Observable<Unit> Retry => Observable.Merge(
+            resultActionsObserver.Retry,
+            inputKeysActor.RetryKeyPressed
+        );
 
         [SerializeField] ResultTextActor resultTextActor;
         [SerializeField] ResultInputKeysActor inputKeysActor;
