@@ -117,7 +117,7 @@ namespace MyProject.Actor
                 {
                     ""name"": """",
                     ""id"": ""d310ffc9-5dae-4f1c-a80d-cae5ae3b8227"",
-                    ""path"": ""<Keyboard>/escape"",
+                    ""path"": ""<Keyboard>/q"",
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
