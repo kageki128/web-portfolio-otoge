@@ -36,7 +36,7 @@ namespace MyProject.Actor
         {
             var masterActionsObserver = new MasterActionsObserver(otogeActions);
             ActionsObserver = masterActionsObserver;
-            InstallTapInput(masterActionsObserver.LanePressed, masterActionsObserver.LaneReleased);
+            InstallLaneInput(masterActionsObserver.LanePressed, masterActionsObserver.LaneReleased);
             AirPressed = Observable.Empty<Unit>();
             AirReleased = Observable.Empty<Unit>();
         }
@@ -50,14 +50,14 @@ namespace MyProject.Actor
 
             LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
             LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
-            LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
-            LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+            LaneAllReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
+            LaneAllReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
 
             drumBasePosition = drum.transform.localPosition;
             drumBaseColor = drum.color;
             drum.color = WithAlpha(drumBaseColor, 0f);
             LanePressed.Where(lane => lane == DonLane).Subscribe(_ => PressDrum()).AddTo(this);
-            LaneReleased.Where(lane => lane == DonLane).Subscribe(_ => ReleaseDrum()).AddTo(this);
+            LaneAllReleased.Where(lane => lane == DonLane).Subscribe(_ => ReleaseDrum()).AddTo(this);
 
             gameObject.SetActive(false);
             DisableActions();

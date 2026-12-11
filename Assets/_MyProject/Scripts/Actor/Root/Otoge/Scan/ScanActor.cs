@@ -39,8 +39,8 @@ namespace MyProject.Actor
 
             LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
             LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
-            LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
-            LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+            LaneAllReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
+            LaneAllReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
 
             gameObject.SetActive(false);
             DisableActions();

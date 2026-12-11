@@ -182,7 +182,8 @@ namespace MyProject.Core
                 return;
             }
             var noteCore = GetLeadingInputJudgeTarget(remainingNoteCores);
-            if (noteCore == null)
+            // ノーツが覆うレーンが他のキーや指でまだ押されている間は離したことにしない
+            if (noteCore == null || IsAnyCoveredLanePressed(noteCore))
             {
                 return;
             }

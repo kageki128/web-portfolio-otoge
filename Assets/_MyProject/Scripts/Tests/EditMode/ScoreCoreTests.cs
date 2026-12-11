@@ -327,16 +327,35 @@ namespace MyProject.Tests.EditMode
         }
 
         [Test]
-        public void 幅付きHoldは別レーン押下と離しでも状態遷移できる()
+        public void 幅付きHoldは被覆レーンが全て離されるまでHoldingのまま()
         {
             var wideHold = CreateHold(lane: 0, beginBeat: 1f, endBeat: 2f, width: 2);
             var scoreCore = CreateScoreCore(wideHold);
 
             scoreCore.JudgePressLane(1, 1f);
+            scoreCore.JudgePressLane(0, 1.1f);
             Assert.That(wideHold.State.CurrentValue, Is.EqualTo(NoteState.Holding));
 
             scoreCore.JudgeReleaseLane(0, 1.5f);
+            Assert.That(wideHold.State.CurrentValue, Is.EqualTo(NoteState.Holding));
+
+            scoreCore.JudgeReleaseLane(1, 1.6f);
             Assert.That(wideHold.State.CurrentValue, Is.EqualTo(NoteState.Released));
+        }
+
+        [Test]
+        public void Hold_同一レーンを2つの入力で押下中は片方を離してもHoldingのまま()
+        {
+            var hold = CreateHold(lane: 0, beginBeat: 1f, endBeat: 2f);
+            var scoreCore = CreateScoreCore(hold);
+
+            scoreCore.JudgePressLane(0, 1f);
+            scoreCore.JudgePressLane(0, 1.2f);
+            scoreCore.JudgeReleaseLane(0, 1.5f);
+            Assert.That(hold.State.CurrentValue, Is.EqualTo(NoteState.Holding));
+
+            scoreCore.JudgeReleaseLane(0, 1.6f);
+            Assert.That(hold.State.CurrentValue, Is.EqualTo(NoteState.Released));
         }
 
         [Test]

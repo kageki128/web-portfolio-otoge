@@ -28,6 +28,10 @@ namespace MyProject.Actor
         [SerializeField] PointerEventObserver outsideTouchArea;
 
         protected readonly List<NoteActorBase> NoteActors = new();
+        /// <summary>
+        /// レーンを押しているキーや指が全て離されたときに発行する。ライトなどの表示を消すタイミングに使う。
+        /// </summary>
+        protected Observable<int> LaneAllReleased => laneAllReleased;
         protected abstract OtogeType ActorOtogeType { get; }
         protected virtual float ScrollSpeedMultiplier => 1f;
         protected ActionsObserverBase ActionsObserver { get; set; }
@@ -37,6 +41,7 @@ namespace MyProject.Actor
 
         readonly Subject<int> lanePressed = new();
         readonly Subject<int> laneReleased = new();
+        readonly Subject<int> laneAllReleased = new();
         readonly Subject<Unit> airFlicked = new();
         readonly Subject<Unit> airFlickEnded = new();
         readonly Dictionary<int, int> lanePressCounts = new();
@@ -46,8 +51,6 @@ namespace MyProject.Actor
         readonly Dictionary<int, Vector2> pointerIdToFlickOrigin = new();
         bool acceptsInput;
         bool actionsEnabled;
-        // falseなら同じレーンを押している数に関わらず、押下・離上のたびにそのまま発行する
-        bool countsLanePresses = true;
 
         public abstract void InstallActions(OtogeActions otogeActions);
 
@@ -145,16 +148,27 @@ namespace MyProject.Actor
         /// <summary>
         /// キー入力とタップ入力を統合してLanePressed/LaneReleasedを構築する。
         /// タップは指が今乗っているレーンを押下しているものとして扱い、指がレーン間を移動すると押下レーンも追従する。
-        /// 同じレーンが複数のキーや指で押されている間は、全て離されるまでLaneReleasedを発行しない。
+        /// 縦連打のため、同じレーンが既に押されていても押下・離上のたびにそのまま発行する。
         /// </summary>
         protected void InstallLaneInput(Observable<int> keyPressed, Observable<int> keyReleased)
         {
-            InstallPressInput(keyPressed, keyReleased);
+            lanePressed.AddTo(this);
+            laneReleased.AddTo(this);
+            laneAllReleased.AddTo(this);
+            keyPressed.Subscribe(PressLane).AddTo(this);
+            keyReleased.Subscribe(ReleaseLane).AddTo(this);
 
             for (var i = 0; i < laneTouchAreas.Count; i++)
             {
                 var lane = i;
                 var area = laneTouchAreas[lane];
+                area.PointerDown
+                    .Where(_ => actionsEnabled)
+                    .Subscribe(e => BeginPointer(e.pointerId, lane))
+                    .AddTo(this);
+                area.PointerUp
+                    .Subscribe(e => ReleasePointer(e.pointerId))
+                    .AddTo(this);
                 area.PointerEntered
                     .Where(e => pointerIdToLane.ContainsKey(e.pointerId))
                     .Subscribe(e => MovePointer(e.pointerId, lane))
@@ -173,37 +187,6 @@ namespace MyProject.Actor
             outsideTouchArea.PointerUp
                 .Subscribe(e => ReleasePointer(e.pointerId))
                 .AddTo(this);
-        }
-
-        /// <summary>
-        /// 太鼓のように押した瞬間だけを入力とするLanePressed/LaneReleasedを構築する。
-        /// 指の移動は追わず、連打のために同じレーンが押下中でも押すたびにLanePressedを発行する。
-        /// </summary>
-        protected void InstallTapInput(Observable<int> keyPressed, Observable<int> keyReleased)
-        {
-            countsLanePresses = false;
-            InstallPressInput(keyPressed, keyReleased);
-        }
-
-        void InstallPressInput(Observable<int> keyPressed, Observable<int> keyReleased)
-        {
-            lanePressed.AddTo(this);
-            laneReleased.AddTo(this);
-            keyPressed.Subscribe(PressLane).AddTo(this);
-            keyReleased.Subscribe(ReleaseLane).AddTo(this);
-
-            for (var i = 0; i < laneTouchAreas.Count; i++)
-            {
-                var lane = i;
-                var area = laneTouchAreas[lane];
-                area.PointerDown
-                    .Where(_ => actionsEnabled)
-                    .Subscribe(e => BeginPointer(e.pointerId, lane))
-                    .AddTo(this);
-                area.PointerUp
-                    .Subscribe(e => ReleasePointer(e.pointerId))
-                    .AddTo(this);
-            }
 
             LanePressed = lanePressed;
             LaneReleased = laneReleased;
@@ -294,19 +277,17 @@ namespace MyProject.Actor
         {
             var count = lanePressCounts.GetValueOrDefault(lane) + 1;
             lanePressCounts[lane] = count;
-            if (count == 1 || !countsLanePresses)
-            {
-                lanePressed.OnNext(lane);
-            }
+            lanePressed.OnNext(lane);
         }
 
         void ReleaseLane(int lane)
         {
             var count = lanePressCounts[lane] - 1;
             lanePressCounts[lane] = count;
-            if (count == 0 || !countsLanePresses)
+            laneReleased.OnNext(lane);
+            if (count == 0)
             {
-                laneReleased.OnNext(lane);
+                laneAllReleased.OnNext(lane);
             }
         }
     }
