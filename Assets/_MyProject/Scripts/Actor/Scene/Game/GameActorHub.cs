@@ -11,7 +11,10 @@ namespace MyProject.Actor
     [RequireComponent(typeof(ActorAnimationTimeline))]
     public class GameActorHub : SceneActorHubBase
     {
-        public Observable<Unit> Quit => gameActionsObserver.Quit;
+        public Observable<Unit> Quit => Observable.Merge(
+            gameActionsObserver.Quit,
+            quitKey.Pressed
+        );
         public Observable<Unit> ChangeAuto => gameActionsObserver.ChangeAuto;
 
         [SerializeField] OtogeTypeGaugeActor otogeTypeGaugeActor;
