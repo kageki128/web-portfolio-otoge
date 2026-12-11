@@ -158,7 +158,7 @@ namespace MyProject.Actor
                 var area = laneTouchAreas[lane];
                 area.PointerDown
                     .Where(_ => actionsEnabled)
-                    .Subscribe(e => MovePointer(e.pointerId, lane))
+                    .Subscribe(e => BeginPointer(e.pointerId, lane))
                     .AddTo(this);
                 area.PointerEntered
                     .Where(e => pointerIdToLane.ContainsKey(e.pointerId))
@@ -176,7 +176,7 @@ namespace MyProject.Actor
             // レーン外で押した指は、どのレーンにも乗っていない状態で追跡を開始する
             outsideTouchArea.PointerDown
                 .Where(_ => actionsEnabled)
-                .Subscribe(e => pointerIdToLane[e.pointerId] = null)
+                .Subscribe(e => BeginPointer(e.pointerId, null))
                 .AddTo(this);
             outsideTouchArea.PointerUp
                 .Subscribe(e => ReleasePointer(e.pointerId))
@@ -222,13 +222,27 @@ namespace MyProject.Actor
         }
 
         /// <summary>
-        /// ポインターの追跡を終了する。PointerUpは指が移動していても押下を開始したエリアに届く。
+        /// ポインターの追跡を開始し、乗っているレーンを押下する。
+        /// </summary>
+        void BeginPointer(int pointerId, int? lane)
+        {
+            pointerIdToLane[pointerId] = lane;
+            if (lane is { } pressed)
+            {
+                PressLane(pressed);
+            }
+        }
+
+        /// <summary>
+        /// ポインターの追跡を終了し、乗っていたレーンを離す。PointerUpは指が移動していても押下を開始したエリアに届く。
         /// </summary>
         void ReleasePointer(int pointerId)
         {
-            MovePointer(pointerId, null);
-            pointerIdToLane.Remove(pointerId);
             pointerIdToFlickOrigin.Remove(pointerId);
+            if (pointerIdToLane.Remove(pointerId, out var lane) && lane is { } released)
+            {
+                ReleaseLane(released);
+            }
         }
 
         /// <summary>
@@ -236,7 +250,7 @@ namespace MyProject.Actor
         /// </summary>
         void MovePointer(int pointerId, int? lane)
         {
-            var current = pointerIdToLane.GetValueOrDefault(pointerId);
+            var current = pointerIdToLane[pointerId];
             if (current == lane)
             {
                 return;

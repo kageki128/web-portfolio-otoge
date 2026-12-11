@@ -29,8 +29,6 @@ namespace MyProject.Actor
         [SerializeField] Vector3 eventCameraLocalPosition;
         [SerializeField] float eventCameraLocalEulerX;
 
-        EffectActionsObserver effectActionsObserver;
-
         CancellationTokenSource eventCts;
         MotionHandle eventMoveHandle;
         MotionHandle eventApproachRotateXHandle;
@@ -44,10 +42,9 @@ namespace MyProject.Actor
 
         public override void InstallActions(OtogeActions otogeActions)
         {
-            effectActionsObserver = new EffectActionsObserver(otogeActions);
+            var effectActionsObserver = new EffectActionsObserver(otogeActions);
             ActionsObserver = effectActionsObserver;
-            LanePressed = effectActionsObserver.LanePressed;
-            LaneReleased = effectActionsObserver.LaneReleased;
+            InstallLaneInput(effectActionsObserver.LanePressed, effectActionsObserver.LaneReleased);
             AirPressed = Observable.Empty<Unit>();
             AirReleased = Observable.Empty<Unit>();
         }
@@ -60,10 +57,10 @@ namespace MyProject.Actor
             laneKeysActor.Initialize();
             judgeEffectFactory.Initialize();
 
-            effectActionsObserver.LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
-            effectActionsObserver.LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
-            effectActionsObserver.LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
-            effectActionsObserver.LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
 
             gameObject.SetActive(false);
             DisableActions();
