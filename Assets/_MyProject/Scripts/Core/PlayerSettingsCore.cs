@@ -45,6 +45,11 @@ namespace MyProject.Core
         public ReadOnlyReactiveProperty<bool> IsAutoPlay => isAutoPlay;
         readonly ReactiveProperty<bool> isAutoPlay = new(false);
 
+        /// <summary>
+        /// キー割り当ての変更内容。中身はActor層が解釈する。変更がなければnull。
+        /// </summary>
+        public string KeyBindingOverrides { get; private set; }
+
         public PlayerSettingsCore(ISaveDataRepository saveDataRepository)
         {
             this.saveDataRepository = saveDataRepository;
@@ -60,12 +65,18 @@ namespace MyProject.Core
 
             SetScrollSpeed(saveData.ScrollSpeed);
             SetNoteOffset(saveData.NoteOffset);
+            KeyBindingOverrides = saveData.KeyBindingOverrides;
         }
 
         public UniTask SaveCurrentSettingsAsync(CancellationToken ct)
         {
-            var saveData = new PlayerSettingsSaveDataCore(scrollSpeed.CurrentValue, noteOffset.CurrentValue);
+            var saveData = new PlayerSettingsSaveDataCore(scrollSpeed.CurrentValue, noteOffset.CurrentValue, KeyBindingOverrides);
             return saveDataRepository.SavePlayerSettingsAsync(saveData, ct);
+        }
+
+        public void SetKeyBindingOverrides(string keyBindingOverrides)
+        {
+            KeyBindingOverrides = keyBindingOverrides;
         }
 
         public void SetBeatmapType(BeatmapType newBeatmapType)

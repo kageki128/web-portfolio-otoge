@@ -98,7 +98,7 @@ namespace MyProject.Tests.EditMode
         {
             var repository = new FakeSaveDataRepository
             {
-                LoadResult = new PlayerSettingsSaveDataCore(12.34f, 0.1234f),
+                LoadResult = new PlayerSettingsSaveDataCore(12.34f, 0.1234f, "overrides"),
             };
             var playerSettingsCore = CreatePlayerSettingsCore(repository);
 
@@ -106,20 +106,23 @@ namespace MyProject.Tests.EditMode
 
             Assert.That(playerSettingsCore.ScrollSpeed.CurrentValue, Is.EqualTo(12.3f).Within(0.0001f));
             Assert.That(playerSettingsCore.NoteOffset.CurrentValue, Is.EqualTo(0.123f).Within(0.0001f));
+            Assert.That(playerSettingsCore.KeyBindingOverrides, Is.EqualTo("overrides"));
         }
 
         [Test]
-        public void SaveCurrentSettingsAsync_現在のScrollSpeedとNoteOffsetを保存する()
+        public void SaveCurrentSettingsAsync_現在の設定を保存する()
         {
             var repository = new FakeSaveDataRepository();
             var playerSettingsCore = CreatePlayerSettingsCore(repository);
             playerSettingsCore.SetScrollSpeed(7.89f);
             playerSettingsCore.SetNoteOffset(0.01234f);
+            playerSettingsCore.SetKeyBindingOverrides("overrides");
 
             playerSettingsCore.SaveCurrentSettingsAsync(CancellationToken.None).GetAwaiter().GetResult();
 
             Assert.That(repository.SavedData.ScrollSpeed, Is.EqualTo(7.9f).Within(0.0001f));
             Assert.That(repository.SavedData.NoteOffset, Is.EqualTo(0.012f).Within(0.0001f));
+            Assert.That(repository.SavedData.KeyBindingOverrides, Is.EqualTo("overrides"));
         }
 
         PlayerSettingsCore CreatePlayerSettingsCore(FakeSaveDataRepository repository = null)

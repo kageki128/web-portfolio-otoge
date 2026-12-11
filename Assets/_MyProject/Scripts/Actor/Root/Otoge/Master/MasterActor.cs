@@ -22,7 +22,6 @@ namespace MyProject.Actor
         [SerializeField] MasterTapActor tapPrefab;
         [SerializeField] MasterMeasureLineActor measureLinePrefab;
         [SerializeField] LaneLightActor laneLightActor;
-        [SerializeField] LaneKeysActor laneKeysActor;
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
         // ドンのタップ範囲の見た目。押されている間は少し沈む
         [SerializeField] SpriteRenderer drum;

@@ -23,6 +23,10 @@ namespace MyProject.Director
             disposables.Clear();
             await playerSettingsCore.LoadSavedSettingsAsync(ct);
             rootActorHub.Initialize();
+            if (playerSettingsCore.KeyBindingOverrides != null)
+            {
+                rootActorHub.LoadKeyBindingOverrides(playerSettingsCore.KeyBindingOverrides);
+            }
 
             rootActorHub.ScrollSpeedNormalizedChanged
                 .Subscribe(value => playerSettingsCore.SetScrollSpeedNormalized(value))

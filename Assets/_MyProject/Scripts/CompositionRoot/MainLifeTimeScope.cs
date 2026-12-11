@@ -16,6 +16,7 @@ namespace MyProject.CompositionRoot
         [SerializeField] SelectActorHub selectActorHub;
         [SerializeField] GameActorHub gameActorHub;
         [SerializeField] ResultActorHub resultActorHub;
+        [SerializeField] KeyConfigActorHub keyConfigActorHub;
         [Header("Config")]
         [SerializeField] GameConfigSO gameConfig;
         [SerializeField] BeatmapListSO beatmapList;
@@ -42,13 +43,16 @@ namespace MyProject.CompositionRoot
             builder.Register<SelectActions>(Lifetime.Singleton);
             builder.Register<GameActions>(Lifetime.Singleton);
             builder.Register<ResultActions>(Lifetime.Singleton);
+            builder.Register<KeyConfigActions>(Lifetime.Singleton);
             builder.Register<SelectActionsObserver>(Lifetime.Singleton);
             builder.Register<GameActionsObserver>(Lifetime.Singleton);
             builder.Register<ResultActionsObserver>(Lifetime.Singleton);
+            builder.Register<KeyConfigActionsObserver>(Lifetime.Singleton);
             builder.RegisterComponent(rootActorHub);
             builder.RegisterComponent(selectActorHub);
             builder.RegisterComponent(gameActorHub);
             builder.RegisterComponent(resultActorHub);
+            builder.RegisterComponent(keyConfigActorHub);
         }
 
         void RegisterDirector(IContainerBuilder builder)
@@ -58,6 +62,7 @@ namespace MyProject.CompositionRoot
             builder.Register<SelectSceneDirector>(Lifetime.Singleton);
             builder.Register<GameSceneDirector>(Lifetime.Singleton);
             builder.Register<ResultSceneDirector>(Lifetime.Singleton);
+            builder.Register<KeyConfigSceneDirector>(Lifetime.Singleton);
         }
 
         void RegisterInfrastructure(IContainerBuilder builder)

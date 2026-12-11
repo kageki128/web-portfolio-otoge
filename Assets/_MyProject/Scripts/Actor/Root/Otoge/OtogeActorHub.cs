@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
@@ -5,6 +6,7 @@ using Cysharp.Threading.Tasks;
 using MyProject.Core;
 using R3;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace MyProject.Actor
 {
@@ -12,10 +14,20 @@ namespace MyProject.Actor
     {
         const float SwitchToNextTypeRemainingBeatThreshold = 1f;
 
+        // 割り当てると操作できなくなるキー。Escはキー変更のキャンセル、QとF1はゲーム中のGameActionsで使う
+        static readonly string[] UnbindableKeys =
+        {
+            "<Keyboard>/escape",
+            "<Keyboard>/q",
+            "<Keyboard>/f1",
+            "<Keyboard>/anyKey",
+        };
+
         public Observable<int> LanePressed;
         public Observable<int> LaneReleased;
         public Observable<Unit> AirPressed;
         public Observable<Unit> AirReleased;
+        public OtogeType CurrentOtogeType => currentOtogeType;
 
         [Header("Otoge Actors")]
         [SerializeField] TetraActor tetraActor;
@@ -63,6 +75,7 @@ namespace MyProject.Actor
             LaneReleased = Observable.Merge(otogeTypeToActor.Values.Select(actor => actor.LaneReleased));
             AirPressed = Observable.Merge(otogeTypeToActor.Values.Select(actor => actor.AirPressed));
             AirReleased = Observable.Merge(otogeTypeToActor.Values.Select(actor => actor.AirReleased));
+            RefreshKeys();
 
             DestroyNotes();
 
@@ -121,6 +134,81 @@ namespace MyProject.Actor
             SwitchOtogeType(switchTargetType);
         }
 
+        /// <summary>
+        /// 譜面の進行に関係なく、指定した音ゲーへ切り替える。
+        /// </summary>
+        public UniTask SwitchOtogeTypeAsync(OtogeType newType, CancellationToken ct)
+        {
+            return ExecuteSwitchOtogeTypeAsync(newType, ct);
+        }
+
+        public void SetKeysVisible(bool visible)
+        {
+            foreach (var actor in otogeTypeToActor.Values)
+            {
+                actor.SetKeysVisible(visible);
+            }
+        }
+
+        public IReadOnlyList<string> GetKeyNames(OtogeType otogeType)
+        {
+            return GetActionMap(otogeType).actions.Select(KeyName.Of).ToArray();
+        }
+
+        /// <summary>
+        /// 次に押されたキーをアクションに割り当てる。同じ音ゲー内で既に使われているキーなら、そのアクションと入れ替える。
+        /// アクションが有効だと割り当てられないため、音ゲーの入力を無効にした状態で呼ぶ。
+        /// </summary>
+        public async UniTask RebindKeyAsync(OtogeType otogeType, int index, CancellationToken ct)
+        {
+            var actionMap = GetActionMap(otogeType);
+            var action = actionMap.actions[index];
+            var oldPath = action.bindings[0].effectivePath;
+
+            var operation = action.PerformInteractiveRebinding(0)
+                .WithControlsHavingToMatchPath("<Keyboard>")
+                .WithCancelingThrough("<Keyboard>/escape");
+            foreach (var key in UnbindableKeys)
+            {
+                operation.WithControlsExcluding(key);
+            }
+
+            try
+            {
+                operation.Start();
+                await UniTask.WaitUntil(() => operation.completed || operation.canceled, cancellationToken: ct);
+                if (operation.completed)
+                {
+                    var newPath = action.bindings[0].effectivePath;
+                    var duplicate = actionMap.actions.FirstOrDefault(other =>
+                        other != action && string.Equals(other.bindings[0].effectivePath, newPath, StringComparison.OrdinalIgnoreCase));
+                    duplicate?.ApplyBindingOverride(0, oldPath);
+                }
+            }
+            finally
+            {
+                // 完了済みならCancelは何もしない
+                operation.Cancel();
+                operation.Dispose();
+                otogeTypeToActor[otogeType].SetKeys(actionMap);
+            }
+        }
+
+        public void ResetKeys(OtogeType otogeType)
+        {
+            var actionMap = GetActionMap(otogeType);
+            actionMap.RemoveAllBindingOverrides();
+            otogeTypeToActor[otogeType].SetKeys(actionMap);
+        }
+
+        public string SaveKeyBindingOverrides() => otogeActions.asset.SaveBindingOverridesAsJson();
+
+        public void LoadKeyBindingOverrides(string json)
+        {
+            otogeActions.asset.LoadBindingOverridesFromJson(json);
+            RefreshKeys();
+        }
+
         public UniTask HideAndDestroyNotesAsync(CancellationToken ct)
         {
             var tasks = new List<UniTask>();
@@ -130,6 +218,17 @@ namespace MyProject.Actor
             }
 
             return UniTask.WhenAll(tasks);
+        }
+
+        // アクションマップ名はOtogeTypeの名前と一致させている
+        InputActionMap GetActionMap(OtogeType otogeType) => otogeActions.asset.FindActionMap(otogeType.ToString(), true);
+
+        void RefreshKeys()
+        {
+            foreach (var (otogeType, actor) in otogeTypeToActor)
+            {
+                actor.SetKeys(GetActionMap(otogeType));
+            }
         }
 
         void DestroyNotes()

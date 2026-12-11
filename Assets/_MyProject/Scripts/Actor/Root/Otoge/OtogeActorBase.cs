@@ -7,6 +7,7 @@ using MyProject.Core;
 using R3;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 
 namespace MyProject.Actor
 {
@@ -26,6 +27,8 @@ namespace MyProject.Actor
         /// レーン外のタップ範囲。レーン外で押してからレーンへ滑り込んだ指を追跡するため、レーンより奥に画面全体を覆うように置く。
         /// </summary>
         [SerializeField] PointerEventObserver outsideTouchArea;
+
+        [SerializeField] protected LaneKeysActor laneKeysActor;
 
         protected readonly List<NoteActorBase> NoteActors = new();
         /// <summary>
@@ -69,6 +72,9 @@ namespace MyProject.Actor
         {
             EnableActionsIfAccepted();
         }
+
+        public void SetKeys(InputActionMap actionMap) => laneKeysActor.SetKeys(actionMap);
+        public void SetKeysVisible(bool visible) => laneKeysActor.SetVisible(visible);
 
         protected bool IsOwnedNote(NoteCoreBase noteCore)
         {

@@ -24,7 +24,6 @@ namespace MyProject.Actor
         [SerializeField] EffectHoldTickActor holdTickPrefab;
         [SerializeField] EffectMeasureLineActor measureLinePrefab;
         [SerializeField] LaneLightActor laneLightActor;
-        [SerializeField] LaneKeysActor laneKeysActor;
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
         [SerializeField] Vector3 eventCameraLocalPosition;
         [SerializeField] float eventCameraLocalEulerX;

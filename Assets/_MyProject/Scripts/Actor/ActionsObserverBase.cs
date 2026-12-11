@@ -34,5 +34,13 @@ namespace MyProject.Actor
                 h => action.canceled += h,
                 h => action.canceled -= h);
         }
+
+        /// <summary>
+        /// 1DAxisの入力を-1, 0, 1の向きとして読む。
+        /// </summary>
+        protected static int ReadDirection(InputAction.CallbackContext context)
+        {
+            return Math.Sign(context.ReadValue<float>());
+        }
     }
 }

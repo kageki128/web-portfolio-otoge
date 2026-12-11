@@ -1,5 +1,4 @@
 using R3;
-using UnityEngine.InputSystem;
 
 namespace MyProject.Actor
 {
@@ -11,6 +10,9 @@ namespace MyProject.Actor
         public Observable<Unit> DifficultyScrollCanceled;
         public Observable<int> InputKeyPressed;
         public Observable<int> InputKeyReleased;
+        public Observable<Unit> OpenKeyConfig;
+        public Observable<Unit> KeyConfigKeyPressed;
+        public Observable<Unit> KeyConfigKeyReleased;
 
         readonly SelectActions.MainActions mainActions;
 
@@ -51,6 +53,9 @@ namespace MyProject.Actor
                 ObserveCanceled(mainActions.key7).Select(_ => 7),
                 ObserveCanceled(mainActions.key8).Select(_ => 8)
             );
+            OpenKeyConfig = ObservePerformed(mainActions.OpenKeyConfig).Select(_ => Unit.Default);
+            KeyConfigKeyPressed = ObserveStarted(mainActions.OpenKeyConfig).Select(_ => Unit.Default);
+            KeyConfigKeyReleased = ObserveCanceled(mainActions.OpenKeyConfig).Select(_ => Unit.Default);
         }
 
         public override void Enable()
@@ -61,17 +66,6 @@ namespace MyProject.Actor
         public override void Disable()
         {
             mainActions.Disable();
-        }
-
-        static int ReadDirection(InputAction.CallbackContext context)
-        {
-            var value = context.ReadValue<float>();
-            if (value > 0f)
-            {
-                return 1;
-            }
-
-            return value < 0f ? -1 : 0;
         }
     }
 }

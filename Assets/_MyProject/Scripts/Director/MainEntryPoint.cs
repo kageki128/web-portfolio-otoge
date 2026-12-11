@@ -25,7 +25,8 @@ namespace MyProject.Director
             RootDirector rootDirector,
             SelectSceneDirector selectSceneDirector,
             GameSceneDirector gameSceneDirector,
-            ResultSceneDirector resultSceneDirector
+            ResultSceneDirector resultSceneDirector,
+            KeyConfigSceneDirector keyConfigSceneDirector
         )
         {
             this.rootDirector = rootDirector;
@@ -33,6 +34,7 @@ namespace MyProject.Director
             sceneDirectors.Add(SceneType.Select, selectSceneDirector);
             sceneDirectors.Add(SceneType.Game, gameSceneDirector);
             sceneDirectors.Add(SceneType.Result, resultSceneDirector);
+            sceneDirectors.Add(SceneType.KeyConfig, keyConfigSceneDirector);
         }
 
         public async UniTask StartAsync(CancellationToken ct)

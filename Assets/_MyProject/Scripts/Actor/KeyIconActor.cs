@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using LitMotion;
@@ -33,10 +34,13 @@ namespace MyProject.Actor
         const float BreathingCycleDuration = 1.5f;
         const float BreathingScaleMultiplier = 1.06f;
         const float DimmedAlpha = 0.25f;
+        const float FitTextPadding = 40f;
+        const float BlinkHalfCycleDuration = 0.5f;
 
         MotionHandle backgroundHandle;
         MotionHandle textHandle;
         MotionHandle scaleHandle;
+        MotionHandle blinkHandle;
         Vector3 baseScale;
         bool isPressed;
         bool isShown;
@@ -74,6 +78,40 @@ namespace MyProject.Actor
             return UniTask.CompletedTask;
         }
 
+        public void SetText(string value) => text.text = value;
+
+        /// <summary>
+        /// 表示中の文字が収まるよう横幅を広げる。文字が短ければ正方形に戻す。
+        /// </summary>
+        public void FitWidthToText()
+        {
+            var root = (RectTransform)transform;
+            var width = Mathf.Max(root.sizeDelta.y, text.GetPreferredValues(text.text).x + FitTextPadding);
+            foreach (var rectTransform in GetComponentsInChildren<Graphic>(true).Select(graphic => graphic.rectTransform).Append(root))
+            {
+                rectTransform.sizeDelta = new Vector2(width, rectTransform.sizeDelta.y);
+            }
+        }
+
+        /// <summary>
+        /// 文字を点滅させる。押下による光り方とは独立して透明度だけを動かす。
+        /// </summary>
+        public void SetBlinking(bool blinking)
+        {
+            blinkHandle.TryCancel();
+            text.alpha = (isPressed ? textLightUpColor : textNormalColor).a;
+            if (!blinking)
+            {
+                return;
+            }
+
+            blinkHandle = LMotion.Create(text.alpha, 0f, BlinkHalfCycleDuration)
+                .WithEase(Ease.InOutSine)
+                .WithLoops(-1, LoopType.Yoyo)
+                .Bind(value => text.alpha = value)
+                .AddTo(this);
+        }
+
         public void SetDimmed(bool dimmed)
         {
             canvasGroup.alpha = dimmed ? DimmedAlpha : 1f;
@@ -106,6 +144,7 @@ namespace MyProject.Actor
         void SetNormalState()
         {
             Cancel();
+            blinkHandle.TryCancel();
             isPressed = false;
             background.color = backgroundNormalColor;
             text.color = textNormalColor;

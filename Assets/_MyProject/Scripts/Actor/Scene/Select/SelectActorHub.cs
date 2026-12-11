@@ -18,9 +18,14 @@ namespace MyProject.Actor
             selectActionsObserver.DifficultyScrolled,
             difficultySelectActor.ScrollRequested
         );
+        public Observable<Unit> OpenKeyConfig => Observable.Merge(
+            selectActionsObserver.OpenKeyConfig,
+            keyConfigKey.Pressed
+        );
 
         [SerializeField] DifficultySelectActor difficultySelectActor;
         [SerializeField] SelectInputKeysActor inputKeysActor;
+        [SerializeField] KeyIconActor keyConfigKey;
         ActorAnimationTimeline animationTimeline;
         SelectActionsObserver selectActionsObserver;
         readonly CompositeDisposable disposables = new();
@@ -50,6 +55,12 @@ namespace MyProject.Actor
                 .AddTo(disposables);
             selectActionsObserver.InputKeyReleased
                 .Subscribe(inputKeysActor.LightDownKey)
+                .AddTo(disposables);
+            selectActionsObserver.KeyConfigKeyPressed
+                .Subscribe(_ => keyConfigKey.LightUp())
+                .AddTo(disposables);
+            selectActionsObserver.KeyConfigKeyReleased
+                .Subscribe(_ => keyConfigKey.LightDown())
                 .AddTo(disposables);
 
             gameObject.SetActive(false);

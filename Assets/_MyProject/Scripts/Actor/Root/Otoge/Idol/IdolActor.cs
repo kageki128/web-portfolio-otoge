@@ -20,7 +20,6 @@ namespace MyProject.Actor
         [SerializeField] IdolHoldActor holdPrefab;
         [SerializeField] IdolHoldTickActor holdTickPrefab;
         [SerializeField] LaneLightActor laneLightActor;
-        [SerializeField] LaneKeysActor laneKeysActor;
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
         [SerializeField] SpriteRenderer[] points;
 

@@ -21,7 +21,6 @@ namespace MyProject.Actor
         [SerializeField] AirAirActor airPrefab;
         [SerializeField] AirMeasureLineActor measureLinePrefab;
         [SerializeField] LaneLightActor laneLightActor;
-        [SerializeField] LaneKeysActor laneKeysActor;
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
 
         public override void InstallActions(OtogeActions otogeActions)

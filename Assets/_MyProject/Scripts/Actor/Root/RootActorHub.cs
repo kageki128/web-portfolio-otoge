@@ -22,6 +22,7 @@ namespace MyProject.Actor
         public Observable<int> LaneReleased => otogeActorHub.LaneReleased;
         public Observable<Unit> AirPressed => otogeActorHub.AirPressed;
         public Observable<Unit> AirReleased => otogeActorHub.AirReleased;
+        public OtogeType CurrentOtogeType => otogeActorHub.CurrentOtogeType;
 
         readonly List<RootActorBase> rootActors = new();
 
@@ -57,5 +58,12 @@ namespace MyProject.Actor
         public void ApplyOtogeTypeTransition(OtogeTypeTransition transition) => otogeActorHub.ApplyOtogeTypeTransition(transition);
         public void ExecuteOtogeEvent() => otogeActorHub.ExecuteEvent();
         public UniTask HideAndDestroyNotesAsync(CancellationToken ct) => otogeActorHub.HideAndDestroyNotesAsync(ct);
+        public UniTask SwitchOtogeTypeAsync(OtogeType otogeType, CancellationToken ct) => otogeActorHub.SwitchOtogeTypeAsync(otogeType, ct);
+        public void SetKeysVisible(bool visible) => otogeActorHub.SetKeysVisible(visible);
+        public IReadOnlyList<string> GetKeyNames(OtogeType otogeType) => otogeActorHub.GetKeyNames(otogeType);
+        public UniTask RebindKeyAsync(OtogeType otogeType, int index, CancellationToken ct) => otogeActorHub.RebindKeyAsync(otogeType, index, ct);
+        public void ResetKeys(OtogeType otogeType) => otogeActorHub.ResetKeys(otogeType);
+        public string SaveKeyBindingOverrides() => otogeActorHub.SaveKeyBindingOverrides();
+        public void LoadKeyBindingOverrides(string json) => otogeActorHub.LoadKeyBindingOverrides(json);
     }
 }

@@ -1,0 +1,97 @@
+{
+    "version": 1,
+    "name": "KeyConfigActions",
+    "maps": [
+        {
+            "name": "Main",
+            "id": "b1e7c3d2-6a4f-4f0e-9d21-5c8a7e3b1f60",
+            "actions": [
+                {
+                    "name": "ScrollOtogeType",
+                    "type": "Button",
+                    "id": "c2f8d4e3-7b5a-4a1f-8e32-6d9b8f4c2a71",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Reset",
+                    "type": "Button",
+                    "id": "d3a9e5f4-8c6b-4b2a-9f43-7e0c9a5d3b82",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Quit",
+                    "type": "Button",
+                    "id": "e4b0f6a5-9d7c-4c3b-8a54-8f1d0b6e4c93",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "1D Axis",
+                    "id": "f5c1a7b6-0e8d-4d4c-9b65-9a2e1c7f5da4",
+                    "path": "1DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ScrollOtogeType",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "negative",
+                    "id": "a6d2b8c7-1f9e-4e5d-8c76-0b3f2d8a6eb5",
+                    "path": "<Keyboard>/leftArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ScrollOtogeType",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "positive",
+                    "id": "b7e3c9d8-2a0f-4f6e-9d87-1c4a3e9b7fc6",
+                    "path": "<Keyboard>/rightArrow",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ScrollOtogeType",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "c8f4d0e9-3b1a-4a7f-8e98-2d5b4f0c8ad7",
+                    "path": "<Keyboard>/r",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Reset",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "d9a5e1f0-4c2b-4b8a-9fa9-3e6c5a1d9be8",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Quit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}

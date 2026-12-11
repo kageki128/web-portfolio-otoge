@@ -122,6 +122,10 @@ namespace MyProject.Director
                 .Take(1)
                 .Subscribe(_ => sceneChangeRequest.OnNext(SceneType.Game))
                 .AddTo(disposables);
+            selectActorHub.OpenKeyConfig
+                .Take(1)
+                .Subscribe(_ => sceneChangeRequest.OnNext(SceneType.KeyConfig))
+                .AddTo(disposables);
             selectActorHub.DifficultyScrolled
                 .Subscribe(playerSettingsCore.ChangeBeatmapType)
                 .AddTo(disposables);

@@ -1,39 +1,35 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using LitMotion;
-using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace MyProject.Actor
 {
     public class LaneKeysActor : ActorBase
     {
-        [SerializeField] List<TMP_Text> laneKeyTexts;
-        [SerializeField] TMP_Text airKeyText;
-        [SerializeField] SpriteRenderer airKeyRenderer;
-
+        const int AirLane = -1;
         const float FadeDuration = 0.033f;
         const float ActiveAlpha = 1f;
 
-        MotionHandle[] laneColorHandles;
-        MotionHandle airTextHandle;
+        /// <summary>
+        /// アクションマップのアクションと同じ順番で並べる。
+        /// </summary>
+        [SerializeField] List<KeyLabelActor> keyLabels;
+        [SerializeField] SpriteRenderer airKeyRenderer;
+
+        int[] labelLanes;
         MotionHandle airRendererHandle;
-        Color[] baseLaneColors;
-        Color baseAirTextColor;
         Color baseAirRendererColor;
 
         public override void Initialize()
         {
-            baseLaneColors = new Color[laneKeyTexts.Count];
-            for (var i = 0; i < laneKeyTexts.Count; i++)
+            foreach (var keyLabel in keyLabels)
             {
-                baseLaneColors[i] = laneKeyTexts[i].color;
-            }
-
-            if (airKeyText != null)
-            {
-                baseAirTextColor = airKeyText.color;
+                keyLabel.Initialize();
             }
 
             if (airKeyRenderer != null)
@@ -41,7 +37,6 @@ namespace MyProject.Actor
                 baseAirRendererColor = airKeyRenderer.color;
             }
 
-            laneColorHandles = new MotionHandle[laneKeyTexts.Count];
             gameObject.SetActive(false);
         }
 
@@ -53,18 +48,14 @@ namespace MyProject.Actor
 
         public override UniTask ShowAsync(CancellationToken ct)
         {
-            for (var i = 0; i < laneKeyTexts.Count; i++)
+            foreach (var keyLabel in keyLabels)
             {
-                laneKeyTexts[i].color = baseLaneColors[i];
-            }
-
-            if (airKeyText != null)
-            {
-                airKeyText.color = baseAirTextColor;
+                keyLabel.ShowAsync(ct).Forget();
             }
 
             if (airKeyRenderer != null)
             {
+                airRendererHandle.TryCancel();
                 airKeyRenderer.color = baseAirRendererColor;
             }
 
@@ -72,56 +63,85 @@ namespace MyProject.Actor
             return UniTask.CompletedTask;
         }
 
-        public void LightUpLane(int lane)
+        /// <summary>
+        /// アクションマップの現在の割り当てをラベルに表示する。
+        /// </summary>
+        public void SetKeys(InputActionMap actionMap)
         {
-            if (lane < 0 || lane >= laneKeyTexts.Count) return;
+            var actions = actionMap.actions;
+            if (actions.Count != keyLabels.Count)
+            {
+                throw new InvalidOperationException($"Key label count ({keyLabels.Count}) does not match action count ({actions.Count}) of '{actionMap.name}'.");
+            }
 
-            laneColorHandles[lane].TryCancel();
-            laneKeyTexts[lane].color = WithAlpha(baseLaneColors[lane], ActiveAlpha);
+            labelLanes = actions.Select(ToLane).ToArray();
+            for (var i = 0; i < keyLabels.Count; i++)
+            {
+                keyLabels[i].SetKey(KeyName.Of(actions[i]));
+            }
         }
 
-        public void LightUpAir()
+        /// <summary>
+        /// キーの表示を出し入れする。音ゲーの表示切り替えとは独立して保たれる。
+        /// </summary>
+        public void SetVisible(bool visible)
         {
-            airTextHandle.TryCancel();
-            airRendererHandle.TryCancel();
-            airKeyText.color = WithAlpha(baseAirTextColor, ActiveAlpha);
-            airKeyRenderer.color = WithAlpha(baseAirRendererColor, ActiveAlpha);
+            foreach (var keyLabel in keyLabels)
+            {
+                keyLabel.gameObject.SetActive(visible);
+            }
+
+            if (airKeyRenderer != null)
+            {
+                airKeyRenderer.gameObject.SetActive(visible);
+            }
+        }
+
+        public void LightUpLane(int lane)
+        {
+            foreach (var keyLabel in GetLabelsOnLane(lane))
+            {
+                keyLabel.LightUp();
+            }
         }
 
         public void LightDownLane(int lane)
         {
-            if (lane < 0 || lane >= laneKeyTexts.Count) return;
+            foreach (var keyLabel in GetLabelsOnLane(lane))
+            {
+                keyLabel.LightDown();
+            }
+        }
 
-            laneColorHandles[lane].TryCancel();
-            laneColorHandles[lane] = FadeToInactive(laneKeyTexts[lane], baseLaneColors[lane]);
+        public void LightUpAir()
+        {
+            LightUpLane(AirLane);
+            airRendererHandle.TryCancel();
+            var color = baseAirRendererColor;
+            color.a = ActiveAlpha;
+            airKeyRenderer.color = color;
         }
 
         public void LightDownAir()
         {
-            airTextHandle.TryCancel();
+            LightDownLane(AirLane);
             airRendererHandle.TryCancel();
-            airTextHandle = FadeToInactive(airKeyText, baseAirTextColor);
-            airRendererHandle = FadeToInactive(airKeyRenderer, baseAirRendererColor);
-        }
-
-        MotionHandle FadeToInactive(TMP_Text text, Color baseColor)
-        {
-            return LMotion.Create(text.color, baseColor, FadeDuration)
-                .Bind(value => text.color = value)
+            airRendererHandle = LMotion.Create(airKeyRenderer.color, baseAirRendererColor, FadeDuration)
+                .Bind(value => airKeyRenderer.color = value)
                 .AddTo(this);
         }
 
-        MotionHandle FadeToInactive(SpriteRenderer renderer, Color baseColor)
+        IEnumerable<KeyLabelActor> GetLabelsOnLane(int lane)
         {
-            return LMotion.Create(renderer.color, baseColor, FadeDuration)
-                .Bind(value => renderer.color = value)
-                .AddTo(this);
+            return keyLabels.Where((_, i) => labelLanes[i] == lane);
         }
 
-        static Color WithAlpha(Color color, float alpha)
+        /// <summary>
+        /// アクション名("Lane{n}" / "Lane{n}_L" / "Lane{n}_R" / "Air")からレーン番号を求める。
+        /// </summary>
+        static int ToLane(InputAction action)
         {
-            color.a = alpha;
-            return color;
+            return action.name == "Air" ? AirLane : action.name["Lane".Length] - '0';
         }
     }
 }

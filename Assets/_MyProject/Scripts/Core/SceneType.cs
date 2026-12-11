@@ -5,5 +5,6 @@ namespace MyProject.Core
         Select,
         Game,
         Result,
+        KeyConfig,
     }
 }

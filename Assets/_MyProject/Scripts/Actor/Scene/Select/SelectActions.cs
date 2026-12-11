@@ -192,6 +192,15 @@ namespace MyProject.Actor
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""OpenKeyConfig"",
+                    ""type"": ""Button"",
+                    ""id"": ""4d0b6c2e-8f3a-4e51-9b7d-2a6c1e9f0d38"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -337,6 +346,17 @@ namespace MyProject.Actor
                     ""action"": ""key8"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""7e3f9a14-5c2b-4d8e-a061-b39d2c8f4e75"",
+                    ""path"": ""<Keyboard>/c"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""OpenKeyConfig"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
                 }
             ]
         }
@@ -356,6 +376,7 @@ namespace MyProject.Actor
             m_Main_key6 = m_Main.FindAction("key6", throwIfNotFound: true);
             m_Main_key7 = m_Main.FindAction("key7", throwIfNotFound: true);
             m_Main_key8 = m_Main.FindAction("key8", throwIfNotFound: true);
+            m_Main_OpenKeyConfig = m_Main.FindAction("OpenKeyConfig", throwIfNotFound: true);
         }
 
         ~@SelectActions()
@@ -447,6 +468,7 @@ namespace MyProject.Actor
         private readonly InputAction m_Main_key6;
         private readonly InputAction m_Main_key7;
         private readonly InputAction m_Main_key8;
+        private readonly InputAction m_Main_OpenKeyConfig;
         /// <summary>
         /// Provides access to input actions defined in input action map "Main".
         /// </summary>
@@ -502,6 +524,10 @@ namespace MyProject.Actor
             /// Provides access to the underlying input action "Main/key8".
             /// </summary>
             public InputAction @key8 => m_Wrapper.m_Main_key8;
+            /// <summary>
+            /// Provides access to the underlying input action "Main/OpenKeyConfig".
+            /// </summary>
+            public InputAction @OpenKeyConfig => m_Wrapper.m_Main_OpenKeyConfig;
             /// <summary>
             /// Provides access to the underlying input action map instance.
             /// </summary>
@@ -561,6 +587,9 @@ namespace MyProject.Actor
                 @key8.started += instance.OnKey8;
                 @key8.performed += instance.OnKey8;
                 @key8.canceled += instance.OnKey8;
+                @OpenKeyConfig.started += instance.OnOpenKeyConfig;
+                @OpenKeyConfig.performed += instance.OnOpenKeyConfig;
+                @OpenKeyConfig.canceled += instance.OnOpenKeyConfig;
             }
 
             /// <summary>
@@ -605,6 +634,9 @@ namespace MyProject.Actor
                 @key8.started -= instance.OnKey8;
                 @key8.performed -= instance.OnKey8;
                 @key8.canceled -= instance.OnKey8;
+                @OpenKeyConfig.started -= instance.OnOpenKeyConfig;
+                @OpenKeyConfig.performed -= instance.OnOpenKeyConfig;
+                @OpenKeyConfig.canceled -= instance.OnOpenKeyConfig;
             }
 
             /// <summary>
@@ -722,6 +754,13 @@ namespace MyProject.Actor
             /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
             /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
             void OnKey8(InputAction.CallbackContext context);
+            /// <summary>
+            /// Method invoked when associated input action "OpenKeyConfig" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+            /// </summary>
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+            /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+            void OnOpenKeyConfig(InputAction.CallbackContext context);
         }
     }
 }

@@ -20,7 +20,6 @@ namespace MyProject.Actor
         [SerializeField] RunHoldTickActor holdTickPrefab;
         [SerializeField] RunMeasureLineActor measureLinePrefab;
         [SerializeField] LaneLightActor laneLightActor;
-        [SerializeField] LaneKeysActor laneKeysActor;
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
 
         public override void InstallActions(OtogeActions otogeActions)
