@@ -20,14 +20,11 @@ namespace MyProject.Actor
         [SerializeField] LaneKeysActor laneKeysActor;
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
 
-        ScanActionsObserver scanActionsObserver;
-
         public override void InstallActions(OtogeActions otogeActions)
         {
-            scanActionsObserver = new ScanActionsObserver(otogeActions);
+            var scanActionsObserver = new ScanActionsObserver(otogeActions);
             ActionsObserver = scanActionsObserver;
-            LanePressed = scanActionsObserver.LanePressed;
-            LaneReleased = scanActionsObserver.LaneReleased;
+            InstallLaneInput(scanActionsObserver.LanePressed, scanActionsObserver.LaneReleased);
             AirPressed = Observable.Empty<Unit>();
             AirReleased = Observable.Empty<Unit>();
         }
@@ -40,10 +37,10 @@ namespace MyProject.Actor
             judgeLineActor.Initialize();
             judgeEffectFactory.Initialize();
 
-            scanActionsObserver.LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
-            scanActionsObserver.LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
-            scanActionsObserver.LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
-            scanActionsObserver.LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
 
             gameObject.SetActive(false);
             DisableActions();
