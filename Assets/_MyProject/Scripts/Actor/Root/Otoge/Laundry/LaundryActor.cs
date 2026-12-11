@@ -24,16 +24,14 @@ namespace MyProject.Actor
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
         [SerializeField] SpriteRenderer[] points;
 
-        LaundryActionsObserver laundryActionsObserver;
         Color[] pointBaseColors;
         MotionHandle[] pointHandles;
 
         public override void InstallActions(OtogeActions otogeActions)
         {
-            laundryActionsObserver = new LaundryActionsObserver(otogeActions);
+            var laundryActionsObserver = new LaundryActionsObserver(otogeActions);
             ActionsObserver = laundryActionsObserver;
-            LanePressed = laundryActionsObserver.LanePressed;
-            LaneReleased = laundryActionsObserver.LaneReleased;
+            InstallLaneInput(laundryActionsObserver.LanePressed, laundryActionsObserver.LaneReleased);
             AirPressed = Observable.Empty<Unit>();
             AirReleased = Observable.Empty<Unit>();
         }
@@ -52,10 +50,10 @@ namespace MyProject.Actor
                 points[i].color = WithAlpha(pointBaseColors[i], 0f);
             }
 
-            laundryActionsObserver.LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
-            laundryActionsObserver.LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
-            laundryActionsObserver.LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
-            laundryActionsObserver.LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
 
             gameObject.SetActive(false);
             DisableActions();
