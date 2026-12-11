@@ -24,16 +24,14 @@ namespace MyProject.Actor
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
         [SerializeField] SpriteRenderer[] points;
 
-        IdolActionsObserver idolActionsObserver;
         Color[] pointBaseColors;
         MotionHandle[] pointHandles;
 
         public override void InstallActions(OtogeActions otogeActions)
         {
-            idolActionsObserver = new IdolActionsObserver(otogeActions);
+            var idolActionsObserver = new IdolActionsObserver(otogeActions);
             ActionsObserver = idolActionsObserver;
-            LanePressed = idolActionsObserver.LanePressed;
-            LaneReleased = idolActionsObserver.LaneReleased;
+            InstallLaneInput(idolActionsObserver.LanePressed, idolActionsObserver.LaneReleased);
             AirPressed = Observable.Empty<Unit>();
             AirReleased = Observable.Empty<Unit>();
         }
@@ -52,10 +50,10 @@ namespace MyProject.Actor
                 points[i].color = WithAlpha(pointBaseColors[i], 0f);
             }
 
-            idolActionsObserver.LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
-            idolActionsObserver.LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
-            idolActionsObserver.LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
-            idolActionsObserver.LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
 
             gameObject.SetActive(false);
             DisableActions();
