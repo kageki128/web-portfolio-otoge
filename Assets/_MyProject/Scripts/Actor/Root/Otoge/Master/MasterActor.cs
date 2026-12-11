@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using MyProject.Core;
+using LitMotion;
 using R3;
 using UnityEngine;
 
@@ -10,6 +11,9 @@ namespace MyProject.Actor
     public class MasterActor : OtogeActorBase
     {
         const float ScrollSpeedMultiplierValue = 1.4f;
+        const int DonLane = 0;
+        const float DrumPressedOffsetY = -0.1f;
+        const float DrumReleaseDuration = 0.1f;
 
         protected override OtogeType ActorOtogeType => OtogeType.Master;
         protected override float ScrollSpeedMultiplier => ScrollSpeedMultiplierValue;
@@ -20,15 +24,19 @@ namespace MyProject.Actor
         [SerializeField] LaneLightActor laneLightActor;
         [SerializeField] LaneKeysActor laneKeysActor;
         [SerializeField] JudgeEffectFactory judgeEffectFactory;
+        // ドンのタップ範囲の見た目。押されている間は少し沈む
+        [SerializeField] SpriteRenderer drum;
 
-        MasterActionsObserver masterActionsObserver;
+        Vector3 drumBasePosition;
+        Color drumBaseColor;
+        MotionHandle drumReleaseHandle;
+        MotionHandle drumFadeHandle;
 
         public override void InstallActions(OtogeActions otogeActions)
         {
-            masterActionsObserver = new MasterActionsObserver(otogeActions);
+            var masterActionsObserver = new MasterActionsObserver(otogeActions);
             ActionsObserver = masterActionsObserver;
-            LanePressed = masterActionsObserver.LanePressed;
-            LaneReleased = masterActionsObserver.LaneReleased;
+            InstallTapInput(masterActionsObserver.LanePressed, masterActionsObserver.LaneReleased);
             AirPressed = Observable.Empty<Unit>();
             AirReleased = Observable.Empty<Unit>();
         }
@@ -40,10 +48,16 @@ namespace MyProject.Actor
             laneKeysActor.Initialize();
             judgeEffectFactory.Initialize();
 
-            masterActionsObserver.LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
-            masterActionsObserver.LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
-            masterActionsObserver.LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
-            masterActionsObserver.LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneLightActor.LightUp(lane)).AddTo(this);
+            LanePressed.Subscribe(lane => laneKeysActor.LightUpLane(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneLightActor.LightDown(lane)).AddTo(this);
+            LaneReleased.Subscribe(lane => laneKeysActor.LightDownLane(lane)).AddTo(this);
+
+            drumBasePosition = drum.transform.localPosition;
+            drumBaseColor = drum.color;
+            drum.color = WithAlpha(drumBaseColor, 0f);
+            LanePressed.Where(lane => lane == DonLane).Subscribe(_ => PressDrum()).AddTo(this);
+            LaneReleased.Where(lane => lane == DonLane).Subscribe(_ => ReleaseDrum()).AddTo(this);
 
             gameObject.SetActive(false);
             DisableActions();
@@ -57,7 +71,8 @@ namespace MyProject.Actor
             {
                 SwitchActionsAfterDelayAsync(EnableActionsIfAccepted, ct),
                 laneLightActor.ShowAsync(ct),
-                laneKeysActor.ShowAsync(ct)
+                laneKeysActor.ShowAsync(ct),
+                FadeDrumAsync(drumBaseColor.a, ct)
             };
             foreach (var noteActor in NoteActors)
             {
@@ -72,7 +87,8 @@ namespace MyProject.Actor
             {
                 SwitchActionsAfterDelayAsync(DisableActions, ct),
                 laneLightActor.HideAsync(ct),
-                laneKeysActor.HideAsync(ct)
+                laneKeysActor.HideAsync(ct),
+                FadeDrumAsync(0f, ct)
             };
             foreach (var noteActor in NoteActors)
             {
@@ -110,5 +126,33 @@ namespace MyProject.Actor
             }
         }
 
+        void PressDrum()
+        {
+            drumReleaseHandle.TryCancel();
+            drum.transform.localPosition = drumBasePosition + Vector3.up * DrumPressedOffsetY;
+        }
+
+        void ReleaseDrum()
+        {
+            drumReleaseHandle = LMotion.Create(drum.transform.localPosition, drumBasePosition, DrumReleaseDuration)
+                .Bind(position => drum.transform.localPosition = position)
+                .AddTo(this);
+        }
+
+        UniTask FadeDrumAsync(float alpha, CancellationToken ct)
+        {
+            drumFadeHandle.TryCancel();
+            drumFadeHandle = LMotion.Create(drum.color, WithAlpha(drumBaseColor, alpha), OtogeAppearance.StateTransitionDuration)
+                .WithEase(OtogeAppearance.StateTransitionEase)
+                .Bind(color => drum.color = color)
+                .AddTo(this);
+            return drumFadeHandle.ToUniTask(CancelBehavior.Cancel, false, ct);
+        }
+
+        static Color WithAlpha(Color color, float alpha)
+        {
+            color.a = alpha;
+            return color;
+        }
     }
 }

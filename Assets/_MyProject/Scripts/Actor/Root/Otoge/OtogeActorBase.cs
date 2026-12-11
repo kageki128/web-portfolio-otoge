@@ -46,6 +46,8 @@ namespace MyProject.Actor
         readonly Dictionary<int, Vector2> pointerIdToFlickOrigin = new();
         bool acceptsInput;
         bool actionsEnabled;
+        // falseなら同じレーンを押している数に関わらず、押下・離上のたびにそのまま発行する
+        bool countsLanePresses = true;
 
         public abstract void InstallActions(OtogeActions otogeActions);
 
@@ -147,6 +149,44 @@ namespace MyProject.Actor
         /// </summary>
         protected void InstallLaneInput(Observable<int> keyPressed, Observable<int> keyReleased)
         {
+            InstallPressInput(keyPressed, keyReleased);
+
+            for (var i = 0; i < laneTouchAreas.Count; i++)
+            {
+                var lane = i;
+                var area = laneTouchAreas[lane];
+                area.PointerEntered
+                    .Where(e => pointerIdToLane.ContainsKey(e.pointerId))
+                    .Subscribe(e => MovePointer(e.pointerId, lane))
+                    .AddTo(this);
+                area.PointerExited
+                    .Where(e => pointerIdToLane.GetValueOrDefault(e.pointerId) == lane)
+                    .Subscribe(e => MovePointer(e.pointerId, null))
+                    .AddTo(this);
+            }
+
+            // レーン外で押した指は、どのレーンにも乗っていない状態で追跡を開始する
+            outsideTouchArea.PointerDown
+                .Where(_ => actionsEnabled)
+                .Subscribe(e => BeginPointer(e.pointerId, null))
+                .AddTo(this);
+            outsideTouchArea.PointerUp
+                .Subscribe(e => ReleasePointer(e.pointerId))
+                .AddTo(this);
+        }
+
+        /// <summary>
+        /// 太鼓のように押した瞬間だけを入力とするLanePressed/LaneReleasedを構築する。
+        /// 指の移動は追わず、連打のために同じレーンが押下中でも押すたびにLanePressedを発行する。
+        /// </summary>
+        protected void InstallTapInput(Observable<int> keyPressed, Observable<int> keyReleased)
+        {
+            countsLanePresses = false;
+            InstallPressInput(keyPressed, keyReleased);
+        }
+
+        void InstallPressInput(Observable<int> keyPressed, Observable<int> keyReleased)
+        {
             lanePressed.AddTo(this);
             laneReleased.AddTo(this);
             keyPressed.Subscribe(PressLane).AddTo(this);
@@ -160,27 +200,10 @@ namespace MyProject.Actor
                     .Where(_ => actionsEnabled)
                     .Subscribe(e => BeginPointer(e.pointerId, lane))
                     .AddTo(this);
-                area.PointerEntered
-                    .Where(e => pointerIdToLane.ContainsKey(e.pointerId))
-                    .Subscribe(e => MovePointer(e.pointerId, lane))
-                    .AddTo(this);
-                area.PointerExited
-                    .Where(e => pointerIdToLane.GetValueOrDefault(e.pointerId) == lane)
-                    .Subscribe(e => MovePointer(e.pointerId, null))
-                    .AddTo(this);
                 area.PointerUp
                     .Subscribe(e => ReleasePointer(e.pointerId))
                     .AddTo(this);
             }
-
-            // レーン外で押した指は、どのレーンにも乗っていない状態で追跡を開始する
-            outsideTouchArea.PointerDown
-                .Where(_ => actionsEnabled)
-                .Subscribe(e => BeginPointer(e.pointerId, null))
-                .AddTo(this);
-            outsideTouchArea.PointerUp
-                .Subscribe(e => ReleasePointer(e.pointerId))
-                .AddTo(this);
 
             LanePressed = lanePressed;
             LaneReleased = laneReleased;
@@ -271,7 +294,7 @@ namespace MyProject.Actor
         {
             var count = lanePressCounts.GetValueOrDefault(lane) + 1;
             lanePressCounts[lane] = count;
-            if (count == 1)
+            if (count == 1 || !countsLanePresses)
             {
                 lanePressed.OnNext(lane);
             }
@@ -281,7 +304,7 @@ namespace MyProject.Actor
         {
             var count = lanePressCounts[lane] - 1;
             lanePressCounts[lane] = count;
-            if (count == 0)
+            if (count == 0 || !countsLanePresses)
             {
                 laneReleased.OnNext(lane);
             }
